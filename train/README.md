@@ -1,0 +1,11 @@
+# Berthway
+
+Standalone train-planning prototype. The Node server serves the website and proxies route search, PNR and seat availability to the unofficial RailKit SDK. It includes an experimental two-leg split search for a specified train (at most three intermediate stations). It does not book tickets, calculate chart times, or exhaustively find all split-ticket routes. Verify all results with official Indian Railways/IRCTC. The provider's free tier is limited; split searches may use up to seven provider requests each and can quickly exhaust a free quota. PNR results may contain sensitive information, so do not share them.
+
+## Run
+
+Requires Node.js 20 or newer. From `train/` run `npm ci`, configure `RAILKIT_API_KEY` as a secret environment variable, then `npm start`. Open the server URL. Do not put the key in HTML, source control, or client-side code. Without a key the server reports that data is not configured.
+
+For a public deployment use a Node-compatible host with HTTPS, set its root directory to `train`, build command `npm ci`, start command `npm start`, and set `RAILKIT_API_KEY` in the host's private environment settings. The host must support a persistent Node web service; static-only hosting does not run the backend. The in-memory request limiter is only a basic safeguard and does not provide reliable protection on multi-instance or reverse-proxy deployments. Before public launch add host-level rate limiting and abuse protection, a privacy policy, and verify provider terms, quota, deployment limits, and data accuracy. Never expose the API key. 
+
+Run `npm test` for local smoke tests. Live responses require a valid key and were not verified by the tests.
