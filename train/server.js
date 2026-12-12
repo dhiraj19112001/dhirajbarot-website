@@ -18,6 +18,9 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && (req.url === '/' || req.url === '/index.html')) {
     res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff'}); return fs.createReadStream(path.join(__dirname,'index.html')).pipe(res);
   }
+  if (req.method === 'GET' && req.url === '/app.js') {
+    res.writeHead(200, {'Content-Type':'text/javascript; charset=utf-8','X-Content-Type-Options':'nosniff'}); return fs.createReadStream(path.join(__dirname,'app.js')).pipe(res);
+  }
   if (req.method !== 'POST' || !['/api/route','/api/pnr','/api/availability','/api/split'].includes(req.url)) return json(res,404,{error:'Not found.'});
   // Same-origin requests only; avoid exposing a quota-limited key to third-party sites.
   if (req.headers.origin && req.headers.origin !== `https://${req.headers.host}` && req.headers.origin !== `http://${req.headers.host}`) return json(res,403,{error:'Cross-origin requests are not allowed.'});
