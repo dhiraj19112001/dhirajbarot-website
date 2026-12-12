@@ -32,22 +32,34 @@ async function findSplits(api, args) {
   const info = await api.getTrainInfo(args.train);
   if (!info || info.success === false || !Array.isArray(info.data?.route)) throw new Error('route unavailable');
   const options = candidates(info.data.route,args.from,args.to), results = [];
-  let incomplete = false;
-  for (const option of options) {
-    const date2 = addDays(args.date,option.offset);
-    const check = async (from,to,date) => {
-      try { return await api.getAvailability(args.train,from,to,date.split('-').reverse().join('-'),args.class,'GN'); }
-      catch { incomplete = true; return null; }
-    };
-    const first = await check(args.from,option.code,args.date);
-    const firstText = available(first,args.date);
-    if (!first || first.success === false || !Array.isArray(first.data?.availability)) incomplete = true;
-    if (!firstText) continue;
-    const second = await check(option.code,args.to,date2);
-    const secondText = available(second,date2);
-    if (!second || second.success === false || !Array.isArray(second.data?.availability)) incomplete = true;
-    if (secondText) results.push({via:option.code,legs:[{from:args.from,to:option.code,date:args.date,status:firstText},{from:option.code,to:args.to,date:date2,status:secondText}]});
+  const cache = new Map(); let incomplete = false, requestsUsed = 1;
+  // At most 3 split stations: at most 9 unique availability checks + 1 route request.
+  async function leg(from, to) {
+    const date = addDays(args.date,from.offset);
+    const cacheKey = `${from.code}:${to.code}:${date}`;
+    if (cache.has(cacheKey)) return cache.get(cacheKey);
+    let response;
+    try { requestsUsed++; response = await api.getAvailability(args.train,from.code,to.code,date.split('-').reverse().join('-'),args.class,'GN'); }
+    catch { incomplete = true; cache.set(cacheKey,null); return null; }
+    const item = Array.isArray(response?.data?.availability) ? response.data.availability.find(x=>dateKey(x.date)===date) : null;
+    if (!response || response.success === false || !item || typeof item.availabilityText !== 'string') incomplete = true;
+    const status = available(response,date);
+    const result = status ? {from:from.code,to:to.code,date,status} : null;
+    cache.set(cacheKey,result); return result;
   }
-  return {options,results,incomplete};
+  const origin={code:args.from,offset:0}, destination={code:args.to};
+  for (let i=0;i<options.length;i++) {
+    const first=await leg(origin,options[i]);
+    if (!first) continue;
+    const last=await leg(options[i],destination);
+    if (last) results.push({via:options[i].code,legs:[first,last]});
+    for (let j=i+1;j<options.length;j++) {
+      const middle=await leg(options[i],options[j]);
+      if (!middle) continue;
+      const third=await leg(options[j],destination);
+      if (third) results.push({via:`${options[i].code} → ${options[j].code}`,legs:[first,middle,third]});
+    }
+  }
+  return {options,results,incomplete,requestsUsed};
 }
 module.exports = {dateKey, available, addDays, candidates, findSplits};
