@@ -3,6 +3,8 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const railkit = require('railkit');
+const { IrctcApi } = require('irctc-api');
+const chartClient = process.env.IRCTC_API_KEY ? new IrctcApi({apiKey:process.env.IRCTC_API_KEY,baseUrl:'https://api.irctc.dev',timeout:15000}) : null;
 const { findSplits } = require('./split');
 const key = process.env.RAILKIT_API_KEY;
 if (key) railkit.configure(key);
@@ -21,7 +23,7 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && req.url === '/app.js') {
     res.writeHead(200, {'Content-Type':'text/javascript; charset=utf-8','X-Content-Type-Options':'nosniff'}); return fs.createReadStream(path.join(__dirname,'app.js')).pipe(res);
   }
-  if (req.method !== 'POST' || !['/api/route','/api/pnr','/api/availability','/api/split'].includes(req.url)) return json(res,404,{error:'Not found.'});
+  if (req.method !== 'POST' || !['/api/route','/api/pnr','/api/availability','/api/split','/api/chart-vacancy'].includes(req.url)) return json(res,404,{error:'Not found.'});
   // Same-origin requests only; avoid exposing a quota-limited key to third-party sites.
   if (req.headers.origin && req.headers.origin !== `https://${req.headers.host}` && req.headers.origin !== `http://${req.headers.host}`) return json(res,403,{error:'Cross-origin requests are not allowed.'});
   const ip = req.socket.remoteAddress || 'unknown', now = Date.now();
@@ -33,10 +35,14 @@ const server = http.createServer(async (req, res) => {
     body = JSON.parse(body);
   } catch { return json(res,400,{error:'Invalid request.'}); }
   if (!body || typeof body !== 'object') return json(res,400,{error:'Invalid request.'});
-  if (!key) return json(res,503,{error:'Railway data is not configured yet. Please contact the site owner.'});
+  if (req.url === '/api/chart-vacancy' && !chartClient) return json(res,503,{error:'Chart vacancy data is not configured yet. Please contact the site owner.'});
+  if (req.url !== '/api/chart-vacancy' && !key) return json(res,503,{error:'Railway data is not configured yet. Please contact the site owner.'});
   try {
     let result;
-    if (req.url === '/api/route') {
+    if (req.url === '/api/chart-vacancy') {
+      if (typeof body.train !== 'string' || !/^\d{5}$/.test(body.train) || !station(body.boarding) || !validDate(body.date) || !['ALL','SL','3A','2A','1A','CC','2S','3E','EC'].includes(body.class)) return json(res,400,{error:'Check the train number, boarding station, date and class.'});
+      result = await chartClient.trains.getChartVacant(body.train,{boardingStation:body.boarding.toUpperCase(),date:body.date,class:body.class});
+    } else if (req.url === '/api/route') {
       if (!station(body.from) || !station(body.to) || body.from.toUpperCase() === body.to.toUpperCase()) return json(res,400,{error:'Enter two different station codes (2–6 letters).'});
       result = await railkit.searchTrainBetweenStations(body.from.toUpperCase(),body.to.toUpperCase());
     } else if (req.url === '/api/pnr') {

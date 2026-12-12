@@ -11,6 +11,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "irctc-api": "4.4.0",
     "railkit": "6.0.5"
   },
   "private": true
