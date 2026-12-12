@@ -3,31 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Dhiraj Barot – Professional IT Solutions & Services Portfolio | Ahmedabad, Gujarat">
-  <title>Dhiraj Barot | 3D IT Solutions Portfolio</title>
+  <meta name="description" content="Find Confirmed Train Tickets in Waitlisted Trains - Smart seat finder for Indian Railways">
+  <title>LastBerth – Find Confirmed Train Tickets & Smart Seat Finder</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
-    /* ===== CSS VARIABLES ===== */
-    :root {
-      --primary: #00ffd5;
-      --primary-dim: #00c4a7;
-      --secondary: #7b2ff7;
-      --accent: #ff6b6b;
-      --bg-dark: #050510;
-      --bg-card: rgba(255, 255, 255, 0.03);
-      --bg-card-hover: rgba(255, 255, 255, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.08);
-      --text-primary: #ffffff;
-      --text-secondary: #a0a0b0;
-      --text-dim: #6c6c80;
-      --gradient-2: linear-gradient(135deg, #00ffd5 0%, #7b2ff7 100%);
-    }
-
-    *, *::before, *::after {
+    * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -35,2124 +18,1059 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 80px;
     }
 
     body {
-      font-family: 'Poppins', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-primary);
-      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
       line-height: 1.6;
     }
 
-    /* ===== THREE.JS CANVAS ===== */
-    #three-canvas {
-      position: fixed;
+    /* ===== HEADER ===== */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
       top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
 
-    /* ===== GLOBAL GLOW EFFECTS ===== */
-    .glow-line {
-      position: fixed;
-      width: 1px;
-      height: 100vh;
-      background: linear-gradient(to bottom, transparent, var(--primary), transparent);
-      opacity: 0.1;
-      z-index: 0;
-    }
-
-    .glow-line:nth-child(1) { left: 10%; animation: glowPulse 4s ease-in-out infinite; }
-    .glow-line:nth-child(2) { left: 30%; animation: glowPulse 4s ease-in-out infinite 1s; }
-    .glow-line:nth-child(3) { left: 50%; animation: glowPulse 4s ease-in-out infinite 2s; }
-    .glow-line:nth-child(4) { left: 70%; animation: glowPulse 4s ease-in-out infinite 3s; }
-    .glow-line:nth-child(5) { left: 90%; animation: glowPulse 4s ease-in-out infinite 1.5s; }
-
-    @keyframes glowPulse {
-      0%, 100% { opacity: 0.05; }
-      50% { opacity: 0.15; }
-    }
-
-    /* ===== NAVBAR ===== */
-    .navbar {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 1000;
-      padding: 1.2rem 2rem;
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .navbar.scrolled {
-      background: rgba(5, 5, 16, 0.85);
-      backdrop-filter: blur(30px) saturate(180%);
-      border-bottom: 1px solid var(--glass-border);
-      padding: 0.8rem 2rem;
-    }
-
-    .nav-container {
-      max-width: 1400px;
+    .header-container {
+      max-width: 1200px;
       margin: 0 auto;
+      padding: 1rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .nav-logo {
-      font-family: 'Orbitron', monospace;
+    .logo {
       font-size: 1.5rem;
       font-weight: 800;
-      background: var(--gradient-2);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: #4f46e5;
       text-decoration: none;
-      position: relative;
-    }
-
-    .nav-logo::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: var(--gradient-2);
-      transform: scaleX(0);
-      transition: transform 0.3s ease;
-    }
-
-    .nav-logo:hover::after {
-      transform: scaleX(1);
-    }
-
-    .nav-links {
       display: flex;
-      list-style: none;
-      gap: 2rem;
       align-items: center;
+      gap: 0.5rem;
     }
 
-    .nav-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-weight: 500;
+    .logo i {
+      font-size: 1.8rem;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .language-selector {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      background: white;
+      color: #1a1a1a;
       font-size: 0.9rem;
-      transition: all 0.3s ease;
-      position: relative;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -5px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--gradient-2);
-      transition: width 0.3s ease;
-    }
-
-    .nav-links a:hover { color: var(--primary); }
-    .nav-links a:hover::after { width: 100%; }
-
-    .nav-cta {
-      padding: 0.6rem 1.5rem !important;
-      background: var(--gradient-2) !important;
-      border-radius: 50px !important;
-      color: #000 !important;
-      font-weight: 700 !important;
-      -webkit-text-fill-color: #000 !important;
-      transition: all 0.3s ease !important;
-      box-shadow: 0 0 20px rgba(0, 255, 213, 0.2);
-    }
-
-    .nav-cta:hover {
-      box-shadow: 0 0 40px rgba(0, 255, 213, 0.4);
-      transform: translateY(-2px);
-    }
-
-    .nav-cta::after { display: none !important; }
-
-    .hamburger {
-      display: none;
-      flex-direction: column;
       cursor: pointer;
-      gap: 5px;
     }
 
-    .hamburger span {
-      width: 25px;
-      height: 3px;
-      background: var(--primary);
-      border-radius: 3px;
+    .sign-in-btn {
+      padding: 0.6rem 1.5rem;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
       transition: all 0.3s ease;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .sign-in-btn:hover {
+      background: #4338ca;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
     }
 
     /* ===== HERO SECTION ===== */
     .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 8rem 2rem 4rem;
-      position: relative;
+      background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+      padding: 4rem 2rem;
     }
 
     .hero-container {
-      max-width: 1400px;
+      max-width: 900px;
       margin: 0 auto;
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
+      text-align: center;
     }
 
-    .hero-content {
-      animation: slideInLeft 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    @keyframes slideInLeft {
-      from { opacity: 0; transform: translateX(-80px) rotateY(10deg); }
-      to { opacity: 1; transform: translateX(0) rotateY(0); }
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 1.2rem;
-      background: rgba(0, 255, 213, 0.05);
-      border: 1px solid rgba(0, 255, 213, 0.2);
-      border-radius: 50px;
-      font-size: 0.85rem;
-      color: var(--primary);
-      margin-bottom: 1.5rem;
-      backdrop-filter: blur(10px);
-      animation: badgePulse 3s ease-in-out infinite;
-    }
-
-    @keyframes badgePulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 213, 0.1); }
-      50% { box-shadow: 0 0 0 10px rgba(0, 255, 213, 0); }
-    }
-
-    .hero-badge .dot {
-      width: 8px;
-      height: 8px;
-      background: #00ff88;
-      border-radius: 50%;
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.5); }
-    }
-
-    .hero-title {
-      font-family: 'Orbitron', monospace;
-      font-size: 3.5rem;
-      font-weight: 900;
-      line-height: 1.1;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-title .gradient-text {
-      background: var(--gradient-2);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      display: inline-block;
-      animation: textShine 3s ease-in-out infinite;
-    }
-
-    @keyframes textShine {
-      0%, 100% { filter: brightness(1); }
-      50% { filter: brightness(1.3); }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 1rem;
+      line-height: 1.2;
     }
 
     .hero-subtitle {
-      font-size: 1.3rem;
-      color: var(--text-secondary);
-      margin-bottom: 1rem;
-      font-weight: 300;
+      font-size: 1.15rem;
+      color: #6b7280;
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    .hero-description {
-      font-size: 1rem;
-      color: var(--text-dim);
-      margin-bottom: 2rem;
-      max-width: 500px;
-      line-height: 1.8;
-    }
-
-    .hero-buttons {
+    /* ===== SEARCH FORM ===== */
+    .search-tabs {
       display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      justify-content: center;
     }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 1rem 2rem;
-      background: var(--gradient-2);
-      color: #000;
-      text-decoration: none;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    .search-tab {
+      padding: 0.7rem 1.5rem;
+      background: #f3f4f6;
       border: none;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .btn-primary::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-      transition: left 0.5s ease;
-    }
-
-    .btn-primary:hover::before { left: 100%; }
-
-    .btn-primary:hover {
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 15px 50px rgba(0, 255, 213, 0.4);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 1rem 2rem;
-      background: transparent;
-      color: var(--primary);
-      text-decoration: none;
-      border-radius: 50px;
+      border-radius: 8px;
       font-weight: 600;
-      font-size: 0.95rem;
-      border: 2px solid rgba(0, 255, 213, 0.3);
-      transition: all 0.4s ease;
       cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      color: #6b7280;
     }
 
-    .btn-secondary:hover {
-      background: rgba(0, 255, 213, 0.05);
-      border-color: var(--primary);
-      transform: translateY(-4px);
-      box-shadow: 0 10px 30px rgba(0, 255, 213, 0.15);
+    .search-tab.active {
+      background: #4f46e5;
+      color: white;
     }
 
-    /* ===== 3D HERO VISUAL ===== */
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      perspective: 1000px;
-      animation: slideInRight 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(80px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    .hero-3d-scene {
-      width: 420px;
-      height: 420px;
-      position: relative;
-      transform-style: preserve-3d;
-      animation: sceneFloat 6s ease-in-out infinite;
-    }
-
-    @keyframes sceneFloat {
-      0%, 100% { transform: rotateX(5deg) rotateY(0deg) translateY(0); }
-      25% { transform: rotateX(0deg) rotateY(5deg) translateY(-15px); }
-      50% { transform: rotateX(-5deg) rotateY(0deg) translateY(0); }
-      75% { transform: rotateX(0deg) rotateY(-5deg) translateY(-15px); }
-    }
-
-    .cube-3d {
-      position: absolute;
-      width: 120px;
-      height: 120px;
-      transform-style: preserve-3d;
-      animation: cubeRotate 12s linear infinite;
-    }
-
-    .cube-3d.cube-main {
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    @keyframes cubeRotate {
-      0% { transform: translate(-50%, -50%) rotateX(0deg) rotateY(0deg); }
-      100% { transform: translate(-50%, -50%) rotateX(360deg) rotateY(360deg); }
-    }
-
-    .cube-face {
-      position: absolute;
-      width: 120px;
-      height: 120px;
-      border: 2px solid rgba(0, 255, 213, 0.3);
-      background: rgba(0, 255, 213, 0.03);
-      backdrop-filter: blur(5px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      color: var(--primary);
-    }
-
-    .cube-face.front  { transform: translateZ(60px); }
-    .cube-face.back   { transform: rotateY(180deg) translateZ(60px); }
-    .cube-face.right  { transform: rotateY(90deg) translateZ(60px); }
-    .cube-face.left   { transform: rotateY(-90deg) translateZ(60px); }
-    .cube-face.top    { transform: rotateX(90deg) translateZ(60px); }
-    .cube-face.bottom { transform: rotateX(-90deg) translateZ(60px); }
-
-    /* Floating 3D rings */
-    .ring-3d {
-      position: absolute;
-      border: 2px solid;
-      border-radius: 50%;
-      transform-style: preserve-3d;
-    }
-
-    .ring-3d.ring-1 {
-      width: 300px;
-      height: 300px;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) rotateX(70deg);
-      border-color: rgba(0, 255, 213, 0.15);
-      animation: ringRotate1 8s linear infinite;
-    }
-
-    .ring-3d.ring-2 {
-      width: 350px;
-      height: 350px;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) rotateX(70deg) rotateZ(60deg);
-      border-color: rgba(123, 47, 247, 0.12);
-      animation: ringRotate2 10s linear infinite;
-    }
-
-    .ring-3d.ring-3 {
-      width: 250px;
-      height: 250px;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) rotateY(70deg);
-      border-color: rgba(0, 255, 213, 0.1);
-      animation: ringRotate3 6s linear infinite;
-    }
-
-    @keyframes ringRotate1 {
-      from { transform: translate(-50%, -50%) rotateX(70deg) rotateZ(0deg); }
-      to { transform: translate(-50%, -50%) rotateX(70deg) rotateZ(360deg); }
-    }
-
-    @keyframes ringRotate2 {
-      from { transform: translate(-50%, -50%) rotateX(70deg) rotateZ(60deg); }
-      to { transform: translate(-50%, -50%) rotateX(70deg) rotateZ(420deg); }
-    }
-
-    @keyframes ringRotate3 {
-      from { transform: translate(-50%, -50%) rotateY(70deg) rotateZ(0deg); }
-      to { transform: translate(-50%, -50%) rotateY(70deg) rotateZ(360deg); }
-    }
-
-    /* Floating mini cubes */
-    .mini-cube {
-      position: absolute;
-      width: 30px;
-      height: 30px;
-      transform-style: preserve-3d;
-      animation: miniCubeFloat 5s ease-in-out infinite;
-    }
-
-    .mini-cube:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
-    .mini-cube:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
-    .mini-cube:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 2s; }
-    .mini-cube:nth-child(4) { bottom: 25%; right: 10%; animation-delay: 0.5s; }
-
-    @keyframes miniCubeFloat {
-      0%, 100% { transform: translateY(0) rotateX(0) rotateY(0); }
-      50% { transform: translateY(-20px) rotateX(180deg) rotateY(180deg); }
-    }
-
-    .mini-face {
-      position: absolute;
-      width: 30px;
-      height: 30px;
-      border: 1px solid rgba(0, 255, 213, 0.2);
-      background: rgba(0, 255, 213, 0.02);
-    }
-
-    .mini-face:nth-child(1) { transform: translateZ(15px); }
-    .mini-face:nth-child(2) { transform: rotateY(180deg) translateZ(15px); }
-    .mini-face:nth-child(3) { transform: rotateY(90deg) translateZ(15px); }
-    .mini-face:nth-child(4) { transform: rotateY(-90deg) translateZ(15px); }
-    .mini-face:nth-child(5) { transform: rotateX(90deg) translateZ(15px); }
-    .mini-face:nth-child(6) { transform: rotateX(-90deg) translateZ(15px); }
-
-    /* ===== STATS SECTION ===== */
-    .stats-section {
-      padding: 4rem 2rem;
-      background: rgba(0, 255, 213, 0.02);
-      border-top: 1px solid var(--glass-border);
-      border-bottom: 1px solid var(--glass-border);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .stats-section::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(ellipse at center, rgba(0, 255, 213, 0.03) 0%, transparent 70%);
-    }
-
-    .stats-container {
-      max-width: 1400px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 2rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .stat-item {
-      text-align: center;
+    .search-form {
+      background: white;
       padding: 2rem;
-      position: relative;
-      perspective: 600px;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e5e7eb;
     }
 
-    .stat-item::after {
-      content: '';
-      position: absolute;
-      right: 0;
-      top: 20%;
-      height: 60%;
-      width: 1px;
-      background: var(--glass-border);
-    }
-
-    .stat-item:last-child::after { display: none; }
-
-    .stat-number {
-      font-family: 'Orbitron', monospace;
-      font-size: 3rem;
-      font-weight: 900;
-      background: var(--gradient-2);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      transition: transform 0.3s ease;
-    }
-
-    .stat-item:hover .stat-number {
-      transform: translateZ(20px) scale(1.1);
-    }
-
-    .stat-label {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      margin-top: 0.5rem;
-    }
-
-    /* ===== SECTION STYLES ===== */
-    .section {
-      padding: 6rem 2rem;
-      max-width: 1400px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-
-    .section-tag {
-      display: inline-block;
-      padding: 0.4rem 1.2rem;
-      background: rgba(0, 255, 213, 0.05);
-      border: 1px solid rgba(0, 255, 213, 0.15);
-      border-radius: 50px;
-      color: var(--primary);
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 1rem;
-    }
-
-    .section-title {
-      font-family: 'Orbitron', monospace;
-      font-size: 2.5rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
-    .section-subtitle {
-      color: var(--text-secondary);
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* ===== ABOUT SECTION ===== */
-    .about-grid {
+    .form-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .about-3d-visual {
-      perspective: 800px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .about-card-3d {
-      width: 350px;
-      height: 400px;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.6s ease;
-      transform: rotateY(-5deg) rotateX(5deg);
-    }
-
-    .about-card-3d:hover {
-      transform: rotateY(5deg) rotateX(-5deg);
-    }
-
-    .about-card-front {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, rgba(0, 255, 213, 0.1), rgba(123, 47, 247, 0.1));
-      border: 1px solid rgba(0, 255, 213, 0.2);
-      border-radius: 25px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
+      grid-template-columns: 1fr 1fr 1fr 1fr auto;
       gap: 1rem;
-      backdrop-filter: blur(10px);
-      transform: translateZ(20px);
-    }
-
-    .about-card-front i {
-      font-size: 5rem;
-      background: var(--gradient-2);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .about-card-front h4 {
-      font-family: 'Orbitron', monospace;
-      font-size: 1.2rem;
-      color: var(--primary);
-    }
-
-    .about-card-shadow {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 255, 213, 0.03);
-      border: 1px solid rgba(0, 255, 213, 0.05);
-      border-radius: 25px;
-      transform: translateZ(-20px) translateX(15px) translateY(15px);
-    }
-
-    .about-experience-badge {
-      position: absolute;
-      bottom: -15px;
-      right: -15px;
-      background: var(--bg-dark);
-      border: 2px solid var(--primary);
-      border-radius: 20px;
-      padding: 1.2rem 1.5rem;
-      text-align: center;
-      z-index: 10;
-      transform: translateZ(40px);
-      box-shadow: 0 0 30px rgba(0, 255, 213, 0.2);
-    }
-
-    .about-experience-badge .number {
-      font-family: 'Orbitron', monospace;
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--primary);
-    }
-
-    .about-experience-badge .label {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-    }
-
-    .about-text h3 {
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-    }
-
-    .about-text p {
-      color: var(--text-secondary);
       margin-bottom: 1.5rem;
-      line-height: 1.8;
-    }
-
-    .about-details {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    .about-detail-item {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.5rem 0;
-    }
-
-    .about-detail-item i {
-      color: var(--primary);
-      font-size: 1.2rem;
-    }
-
-    .about-detail-item span {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    /* ===== 3D SERVICE CARDS ===== */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2rem;
-    }
-
-    .service-card-3d {
-      perspective: 1000px;
-      height: 280px;
-    }
-
-    .service-card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-      transform-style: preserve-3d;
-    }
-
-    .service-card-3d:hover .service-card-inner {
-      transform: rotateY(180deg);
-    }
-
-    .service-card-front,
-    .service-card-back {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      backface-visibility: hidden;
-      border-radius: 20px;
-      padding: 2.5rem;
-      border: 1px solid var(--glass-border);
-    }
-
-    .service-card-front {
-      background: var(--bg-card);
-      backdrop-filter: blur(10px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .service-card-front .service-icon {
-      width: 65px;
-      height: 65px;
-      background: rgba(0, 255, 213, 0.08);
-      border: 1px solid rgba(0, 255, 213, 0.15);
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.5rem;
-      font-size: 1.5rem;
-      color: var(--primary);
-    }
-
-    .service-card-front h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .service-card-front p {
-      color: var(--text-dim);
-      font-size: 0.85rem;
-    }
-
-    .service-card-back {
-      background: linear-gradient(135deg, rgba(0, 255, 213, 0.08), rgba(123, 47, 247, 0.08));
-      border-color: rgba(0, 255, 213, 0.2);
-      transform: rotateY(180deg);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
-
-    .service-card-back i {
-      font-size: 2.5rem;
-      color: var(--primary);
-      margin-bottom: 1rem;
-    }
-
-    .service-card-back h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .service-card-back p {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      line-height: 1.7;
-    }
-
-    .service-card-back .btn-service {
-      margin-top: 1rem;
-      padding: 0.5rem 1.5rem;
-      background: var(--gradient-2);
-      border: none;
-      border-radius: 50px;
-      color: #000;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-
-    /* ===== SKILLS SECTION ===== */
-    .skills-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-    }
-
-    .skills-left h3,
-    .skills-right h3 {
-      font-size: 1.5rem;
-      margin-bottom: 2rem;
-      color: var(--primary);
-    }
-
-    .skill-item {
-      margin-bottom: 1.5rem;
-      perspective: 500px;
-    }
-
-    .skill-header {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 0.5rem;
-    }
-
-    .skill-name { font-weight: 500; font-size: 0.95rem; }
-    .skill-percent { color: var(--primary); font-weight: 700; }
-
-    .skill-bar {
-      height: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .skill-fill {
-      height: 100%;
-      background: var(--gradient-2);
-      border-radius: 10px;
-      width: 0;
-      transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .skill-fill::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-      animation: skillShine 2s ease-in-out infinite;
-    }
-
-    @keyframes skillShine {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .skill-tag {
-      padding: 0.6rem 1.2rem;
-      background: var(--bg-card);
-      border: 1px solid var(--glass-border);
-      border-radius: 50px;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      transition: all 0.4s ease;
-      cursor: default;
-    }
-
-    .skill-tag:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: rgba(0, 255, 213, 0.05);
-      transform: translateY(-3px) scale(1.05);
-      box-shadow: 0 5px 20px rgba(0, 255, 213, 0.15);
-    }
-
-    /* ===== 3D PORTFOLIO CARDS ===== */
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 2rem;
-    }
-
-    .portfolio-card {
-      background: var(--bg-card);
-      border: 1px solid var(--glass-border);
-      border-radius: 20px;
-      overflow: hidden;
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-    }
-
-    .portfolio-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 20px;
-      padding: 1px;
-      background: linear-gradient(135deg, rgba(0, 255, 213, 0), rgba(0, 255, 213, 0));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      transition: background 0.5s ease;
-    }
-
-    .portfolio-card:hover::before {
-      background: linear-gradient(135deg, rgba(0, 255, 213, 0.5), rgba(123, 47, 247, 0.5));
-    }
-
-    .portfolio-card:hover {
-      transform: translateY(-15px) rotateX(2deg);
-      box-shadow: 0 30px 80px rgba(0, 255, 213, 0.1), 0 0 40px rgba(0, 255, 213, 0.05);
-    }
-
-    .portfolio-image {
-      width: 100%;
-      height: 200px;
-      background: linear-gradient(135deg, rgba(0, 255, 213, 0.05), rgba(123, 47, 247, 0.05));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.5rem;
-      color: var(--primary);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .portfolio-image::after {
-      content: '';
-      position: absolute;
-      width: 100px;
-      height: 100px;
-      background: radial-gradient(circle, rgba(0, 255, 213, 0.2), transparent);
-      border-radius: 50%;
-      animation: portfolioGlow 3s ease-in-out infinite;
-    }
-
-    @keyframes portfolioGlow {
-      0%, 100% { transform: scale(1); opacity: 0.5; }
-      50% { transform: scale(2); opacity: 0; }
-    }
-
-    .portfolio-info {
-      padding: 1.5rem;
-    }
-
-    .portfolio-info h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
-
-    .portfolio-info p {
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      line-height: 1.6;
-    }
-
-    .portfolio-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1rem;
-    }
-
-    .portfolio-tag {
-      padding: 0.3rem 0.8rem;
-      background: rgba(0, 255, 213, 0.08);
-      border: 1px solid rgba(0, 255, 213, 0.15);
-      border-radius: 50px;
-      font-size: 0.75rem;
-      color: var(--primary);
-    }
-
-    /* ===== TESTIMONIALS ===== */
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 2rem;
-    }
-
-    .testimonial-card {
-      background: var(--bg-card);
-      border: 1px solid var(--glass-border);
-      border-radius: 20px;
-      padding: 2.5rem;
-      position: relative;
-      transition: all 0.4s ease;
-      overflow: hidden;
-    }
-
-    .testimonial-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: var(--gradient-2);
-      transform: scaleX(0);
-      transition: transform 0.4s ease;
-    }
-
-    .testimonial-card:hover::before { transform: scaleX(1); }
-
-    .testimonial-card:hover {
-      transform: translateY(-8px);
-      border-color: rgba(0, 255, 213, 0.2);
-      box-shadow: 0 20px 60px rgba(0, 255, 213, 0.08);
-    }
-
-    .testimonial-quote {
-      font-size: 3rem;
-      color: var(--primary);
-      opacity: 0.2;
-      font-family: serif;
-      line-height: 1;
-      margin-bottom: 1rem;
-    }
-
-    .testimonial-text {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      line-height: 1.8;
-      margin-bottom: 1.5rem;
-      font-style: italic;
-    }
-
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .testimonial-avatar {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: var(--gradient-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      color: #000;
-      font-size: 1.2rem;
-    }
-
-    .testimonial-name { font-weight: 600; font-size: 0.95rem; }
-    .testimonial-role { color: var(--text-dim); font-size: 0.8rem; }
-    .testimonial-stars { color: #ffd700; margin-bottom: 1rem; }
-
-    /* ===== CONTACT SECTION ===== */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-    }
-
-    .contact-info h3 { font-size: 1.5rem; margin-bottom: 1rem; }
-
-    .contact-info p {
-      color: var(--text-secondary);
-      margin-bottom: 2rem;
-      line-height: 1.8;
-    }
-
-    .contact-details {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .contact-item-icon {
-      width: 50px;
-      height: 50px;
-      background: rgba(0, 255, 213, 0.05);
-      border: 1px solid rgba(0, 255, 213, 0.15);
-      border-radius: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary);
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-
-    .contact-item-text { font-size: 0.9rem; }
-    .contact-item-text span {
-      display: block;
-      color: var(--text-dim);
-      font-size: 0.8rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .contact-form {
-      background: var(--bg-card);
-      border: 1px solid var(--glass-border);
-      border-radius: 20px;
-      padding: 2.5rem;
-      backdrop-filter: blur(10px);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .contact-form::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: conic-gradient(from 0deg, transparent, rgba(0, 255, 213, 0.03), transparent);
-      animation: formGlow 6s linear infinite;
-    }
-
-    @keyframes formGlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
     }
 
     .form-group {
-      margin-bottom: 1.5rem;
-      position: relative;
-      z-index: 1;
+      text-align: left;
     }
 
     .form-group label {
       display: block;
       font-size: 0.85rem;
-      color: var(--text-secondary);
+      font-weight: 600;
+      color: #374151;
       margin-bottom: 0.5rem;
     }
 
     .form-group input,
-    .form-group textarea {
+    .form-group select {
       width: 100%;
-      padding: 1rem;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--glass-border);
-      border-radius: 12px;
-      color: var(--text-primary);
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.9rem;
+      padding: 0.8rem 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
       transition: all 0.3s ease;
     }
 
     .form-group input:focus,
-    .form-group textarea:focus {
+    .form-group select:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 25px rgba(0, 255, 213, 0.1);
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
     }
 
-    .form-group textarea {
-      min-height: 120px;
-      resize: vertical;
+    .search-btn {
+      padding: 0.8rem 2.5rem;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      white-space: nowrap;
     }
 
-    .social-links {
+    .search-btn:hover {
+      background: #4338ca;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .trust-badges {
       display: flex;
-      gap: 1rem;
-      margin-top: 2rem;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e5e7eb;
     }
 
-    .social-link {
-      width: 45px;
-      height: 45px;
-      background: var(--bg-card);
-      border: 1px solid var(--glass-border);
-      border-radius: 50%;
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+
+    .trust-badge i {
+      color: #4f46e5;
+    }
+
+    /* ===== HOW IT WORKS SECTION ===== */
+    .how-it-works {
+      padding: 5rem 2rem;
+      background: #ffffff;
+    }
+
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #6b7280;
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .comparison-card {
+      background: #f9fafb;
+      border-radius: 16px;
+      padding: 2rem;
+      border: 2px solid #e5e7eb;
+    }
+
+    .comparison-card.solution {
+      background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+      border-color: #4f46e5;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .solution .card-header {
+      border-bottom-color: #4f46e5;
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      background: #fee2e2;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-secondary);
-      text-decoration: none;
-      transition: all 0.4s ease;
+      font-size: 1.5rem;
+      color: #dc2626;
     }
 
-    .social-link:hover {
-      background: rgba(0, 255, 213, 0.1);
-      border-color: var(--primary);
-      color: var(--primary);
-      transform: translateY(-5px) rotateZ(10deg);
-      box-shadow: 0 10px 25px rgba(0, 255, 213, 0.15);
+    .solution .card-icon {
+      background: #dbeafe;
+      color: #4f46e5;
     }
 
-    /* ===== FOOTER ===== */
-    .footer {
-      padding: 3rem 2rem;
-      border-top: 1px solid var(--glass-border);
-      text-align: center;
-    }
-
-    .footer-logo {
-      font-family: 'Orbitron', monospace;
+    .card-title {
       font-size: 1.3rem;
       font-weight: 700;
-      background: var(--gradient-2);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    }
+
+    .card-status {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      background: #fee2e2;
+      color: #dc2626;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
       margin-bottom: 1rem;
     }
 
-    .footer-text {
-      color: var(--text-dim);
+    .solution .card-status {
+      background: #dbeafe;
+      color: #4f46e5;
+    }
+
+    .route-example {
+      margin: 1.5rem 0;
+    }
+
+    .route-label {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .route-stations {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .route-stations i {
+      color: #4f46e5;
+    }
+
+    .ticket-split {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .ticket-item {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .solution .ticket-item {
+      background: rgba(255, 255, 255, 0.8);
+      border-color: #4f46e5;
+    }
+
+    .ticket-route {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .ticket-status {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      background: #dcfce7;
+      color: #16a34a;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .card-description {
+      color: #6b7280;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-top: 1rem;
+    }
+
+    /* ===== BLOG SECTION ===== */
+    .blog-section {
+      padding: 5rem 2rem;
+      background: #f9fafb;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .blog-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid #e5e7eb;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border-color: #4f46e5;
+    }
+
+    .blog-number {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      background: #4f46e5;
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 30px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .blog-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .blog-description {
+      color: #6b7280;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: #9ca3af;
       font-size: 0.85rem;
     }
 
-    /* ===== SCROLL REVEAL ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    .blog-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
     }
 
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
+    /* ===== FAQ SECTION ===== */
+    .faq-section {
+      padding: 5rem 2rem;
+      background: white;
+    }
+
+    .faq-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: #f9fafb;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid #e5e7eb;
+      transition: all 0.3s ease;
+    }
+
+    .faq-item:hover {
+      border-color: #4f46e5;
+      background: #f0f4ff;
+    }
+
+    .faq-question {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-question i {
+      color: #4f46e5;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      color: #6b7280;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      display: none;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+      margin-top: 1rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #1f2937;
+      color: #9ca3af;
+      padding: 3rem 2rem 2rem;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand {
+      max-width: 300px;
+    }
+
+    .footer-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-description {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-links a {
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #4f46e5;
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid #374151;
+      text-align: center;
+      font-size: 0.85rem;
     }
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 1024px) {
-      .hero-container { grid-template-columns: 1fr; text-align: center; }
-      .hero-visual { display: none; }
-      .hero-description { max-width: 100%; }
-      .hero-buttons { justify-content: center; }
-      .about-grid { grid-template-columns: 1fr; text-align: center; }
-      .about-3d-visual { margin-bottom: 2rem; }
-      .skills-container { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .stats-container { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 768px) {
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: rgba(5, 5, 16, 0.95);
-        backdrop-filter: blur(20px);
-        flex-direction: column;
-        padding: 2rem;
-        gap: 1rem;
-        border-bottom: 1px solid var(--glass-border);
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
       }
-      .nav-links.active { display: flex; }
-      .hamburger { display: flex; }
-      .hero-title { font-size: 2.2rem; }
-      .section-title { font-size: 1.8rem; }
-      .stats-container { grid-template-columns: 1fr 1fr; }
-      .stat-item::after { display: none; }
-      .portfolio-grid { grid-template-columns: 1fr; }
-      .about-details { grid-template-columns: 1fr; }
-      .services-grid { grid-template-columns: 1fr; }
-      .service-card-3d { height: auto; min-height: 250px; }
-    }
 
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg-dark); }
-    ::-webkit-scrollbar-thumb { background: var(--primary-dim); border-radius: 10px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
 
-    /* ===== CUSTOM CURSOR ===== */
-    .cursor-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--primary);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      transition: transform 0.1s ease;
-      mix-blend-mode: screen;
-    }
-
-    .cursor-ring {
-      width: 35px;
-      height: 35px;
-      border: 2px solid rgba(0, 255, 213, 0.4);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9999;
-      transition: all 0.15s ease;
-      mix-blend-mode: screen;
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
     @media (max-width: 768px) {
-      .cursor-dot, .cursor-ring { display: none; }
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-btn {
+        width: 100%;
+      }
+
+      .trust-badges {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-right {
+        gap: 0.8rem;
+      }
+
+      .language-selector {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Custom Cursor -->
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-
-  <!-- Glow Lines -->
-  <div class="glow-line"></div>
-  <div class="glow-line"></div>
-  <div class="glow-line"></div>
-  <div class="glow-line"></div>
-  <div class="glow-line"></div>
-
-  <!-- Three.js Canvas -->
-  <canvas id="three-canvas"></canvas>
-
-  <!-- Navbar -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#" class="nav-logo">DHIRAJ.B</a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#portfolio">Portfolio</a></li>
-        <li><a href="#testimonials">Reviews</a></li>
-        <li><a href="#contact" class="nav-cta">Contact Me</a></li>
-      </ul>
-      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
-        <span></span><span></span><span></span>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo">
+        <i class="fas fa-train"></i>
+        LastBerth
+      </a>
+      <div class="header-right">
+        <select class="language-selector">
+          <option>English</option>
+          <option>हिन्दी</option>
+          <option>मराठी</option>
+          <option>বাংলা</option>
+          <option>தமிழ்</option>
+          <option>తెలుగు</option>
+          <option>മലയാളം</option>
+        </select>
+        <a href="#" class="sign-in-btn">Sign in</a>
       </div>
     </div>
-  </nav>
+  </header>
 
   <!-- Hero Section -->
-  <section class="hero" id="home">
+  <section class="hero">
     <div class="hero-container">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="dot"></span>
-          Available for Projects
-        </div>
-        <h1 class="hero-title">
-          Hi, I'm<br>
-          <span class="gradient-text">Dhiraj Barot</span>
-        </h1>
-        <p class="hero-subtitle">IT Solutions Specialist & Technology Expert</p>
-        <p class="hero-description">
-          Providing reliable computer hardware repair, custom networking solutions, 
-          CCTV installation, and professional IT services from Ahmedabad, Gujarat.
-        </p>
-        <div class="hero-buttons">
-          <a href="#contact" class="btn-primary">
-            <i class="fas fa-paper-plane"></i> Get In Touch
-          </a>
-          <a href="#portfolio" class="btn-secondary">
-            <i class="fas fa-briefcase"></i> View My Work
-          </a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-3d-scene">
-          <!-- Mini floating cubes -->
-          <div class="mini-cube">
-            <div class="mini-face"></div><div class="mini-face"></div><div class="mini-face"></div>
-            <div class="mini-face"></div><div class="mini-face"></div><div class="mini-face"></div>
-          </div>
-          <div class="mini-cube">
-            <div class="mini-face"></div><div class="mini-face"></div><div class="mini-face"></div>
-            <div class="mini-face"></div><div class="mini-face"></div><div class="mini-face"></div>
-          </div>
-          <div class="mini-cube">
-            <div class="mini-face"></div><div class="mini-face"></div><div class="mini-face"></div>
-            <div class="mini-face"></div><div class="mini-face"></div><div class="mini-face"></div>
-          </div>
-          <div class="mini-cube">
-            <div class="mini-face"></div><div class="mini-face"></div><div class="mini-face"></div>
-            <div class="mini-face"></div><div class="mini-face"></div><div class="mini-face"></div>
-          </div>
-          <!-- 3D Rings -->
-          <div class="ring-3d ring-1"></div>
-          <div class="ring-3d ring-2"></div>
-          <div class="ring-3d ring-3"></div>
-          <!-- Main 3D Cube -->
-          <div class="cube-3d cube-main">
-            <div class="cube-face front"><i class="fas fa-microchip"></i></div>
-            <div class="cube-face back"><i class="fas fa-network-wired"></i></div>
-            <div class="cube-face right"><i class="fas fa-video"></i></div>
-            <div class="cube-face left"><i class="fas fa-server"></i></div>
-            <div class="cube-face top"><i class="fas fa-shield-alt"></i></div>
-            <div class="cube-face bottom"><i class="fas fa-code"></i></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <h1>Find Confirmed Train Tickets in Waitlisted Trains</h1>
+      <p class="hero-subtitle">Find the best seat available throughout your journey in the train you want to travel</p>
 
-  <!-- Stats Section -->
-  <div class="stats-section">
-    <div class="stats-container">
-      <div class="stat-item reveal">
-        <div class="stat-number" data-target="150">0</div>
-        <div class="stat-label">Projects Completed</div>
+      <div class="search-tabs">
+        <button class="search-tab active">Search Route</button>
+        <button class="search-tab">Search PNR</button>
+        <button class="search-tab">Chart Times</button>
       </div>
-      <div class="stat-item reveal">
-        <div class="stat-number" data-target="120">0</div>
-        <div class="stat-label">Happy Clients</div>
-      </div>
-      <div class="stat-item reveal">
-        <div class="stat-number" data-target="5">0</div>
-        <div class="stat-label">Years Experience</div>
-      </div>
-      <div class="stat-item reveal">
-        <div class="stat-number" data-target="24">0</div>
-        <div class="stat-label">Support Hours</div>
-      </div>
-    </div>
-  </div>
 
-  <!-- About Section -->
-  <section class="section" id="about">
-    <div class="section-header reveal">
-      <span class="section-tag">About Me</span>
-      <h2 class="section-title">Know Me Better</h2>
-      <p class="section-subtitle">Dedicated IT professional providing quality solutions</p>
-    </div>
-    <div class="about-grid">
-      <div class="about-3d-visual reveal">
-        <div class="about-card-3d">
-          <div class="about-card-front">
-            <i class="fas fa-user-tie"></i>
-            <h4>DHIRAJ BAROT</h4>
-            <p style="color: var(--text-secondary); font-size: 0.9rem;">IT Solutions Specialist</p>
+      <form class="search-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="from">From</label>
+            <input type="text" id="from" placeholder="Enter station" required>
           </div>
-          <div class="about-card-shadow"></div>
-          <div class="about-experience-badge">
-            <div class="number">5+</div>
-            <div class="label">Years of<br>Experience</div>
+          <div class="form-group">
+            <label for="to">To</label>
+            <input type="text" id="to" placeholder="Enter station" required>
           </div>
+          <div class="form-group">
+            <label for="date">Departure date</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="form-group">
+            <label for="class">Class</label>
+            <select id="class">
+              <option>All</option>
+              <option>Sleeper (SL)</option>
+              <option>3rd AC (3A)</option>
+              <option>2nd AC (2A)</option>
+              <option>1st AC (1A)</option>
+            </select>
+          </div>
+          <button type="submit" class="search-btn">Search trains</button>
         </div>
-      </div>
-      <div class="about-text reveal">
-        <h3>I'm Dhiraj Barot, an IT Specialist from Ahmedabad, Gujarat</h3>
-        <p>
-          With over 5 years of hands-on experience in the IT industry, I specialize in 
-          computer hardware repair, custom networking solutions, CCTV installation, and 
-          comprehensive IT support. My approach combines technical expertise with genuine 
-          care for customer satisfaction.
-        </p>
-        <p>
-          Whether you need a single laptop repaired or an entire office network designed 
-          and installed, I deliver solutions that are reliable, efficient, and tailored 
-          to your specific needs.
-        </p>
-        <div class="about-details">
-          <div class="about-detail-item"><i class="fas fa-check-circle"></i><span>Certified Technician</span></div>
-          <div class="about-detail-item"><i class="fas fa-check-circle"></i><span>Quick Turnaround</span></div>
-          <div class="about-detail-item"><i class="fas fa-check-circle"></i><span>Affordable Pricing</span></div>
-          <div class="about-detail-item"><i class="fas fa-check-circle"></i><span>24/7 Support</span></div>
-          <div class="about-detail-item"><i class="fas fa-check-circle"></i><span>Quality Guarantee</span></div>
-          <div class="about-detail-item"><i class="fas fa-check-circle"></i><span>On-site Service</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Services Section (3D Flip Cards) -->
-  <section class="section" id="services">
-    <div class="section-header reveal">
-      <span class="section-tag">Services</span>
-      <h2 class="section-title">What I Offer</h2>
-      <p class="section-subtitle">Hover on cards to see details! Professional IT solutions for you</p>
-    </div>
-    <div class="services-grid">
-      <div class="service-card-3d reveal">
-        <div class="service-card-inner">
-          <div class="service-card-front">
-            <div class="service-icon"><i class="fas fa-laptop-medical"></i></div>
-            <h3>Laptop & Desktop Repair</h3>
-            <p>Hover to see details →</p>
+        <div class="trust-badges">
+          <div class="trust-badge">
+            <i class="fas fa-check-circle"></i>
+            <span>Live IRCTC Availability</span>
           </div>
-          <div class="service-card-back">
-            <i class="fas fa-tools"></i>
-            <h3>Laptop & Desktop Repair</h3>
-            <p>Expert diagnosis, hardware replacement, software fixes, virus removal, data recovery, and performance optimization for all brands.</p>
-            <a href="#contact" class="btn-service">Get Service</a>
+          <div class="trust-badge">
+            <i class="fas fa-users"></i>
+            <span>Trusted by 50K+ Travellers</span>
           </div>
-        </div>
-      </div>
-      <div class="service-card-3d reveal">
-        <div class="service-card-inner">
-          <div class="service-card-front">
-            <div class="service-icon"><i class="fas fa-network-wired"></i></div>
-            <h3>Networking Solutions</h3>
-            <p>Hover to see details →</p>
-          </div>
-          <div class="service-card-back">
-            <i class="fas fa-sitemap"></i>
-            <h3>Networking Solutions</h3>
-            <p>Complete network design, LAN/WAN setup, router configuration, WiFi optimization, and network security solutions.</p>
-            <a href="#contact" class="btn-service">Get Service</a>
-          </div>
-        </div>
-      </div>
-      <div class="service-card-3d reveal">
-        <div class="service-card-inner">
-          <div class="service-card-front">
-            <div class="service-icon"><i class="fas fa-video"></i></div>
-            <h3>CCTV Installation</h3>
-            <p>Hover to see details →</p>
-          </div>
-          <div class="service-card-back">
-            <i class="fas fa-shield-alt"></i>
-            <h3>CCTV Installation</h3>
-            <p>Professional surveillance setup for homes & businesses. IP cameras, DVR/NVR, remote monitoring, and maintenance.</p>
-            <a href="#contact" class="btn-service">Get Service</a>
-          </div>
-        </div>
-      </div>
-      <div class="service-card-3d reveal">
-        <div class="service-card-inner">
-          <div class="service-card-front">
-            <div class="service-icon"><i class="fas fa-desktop"></i></div>
-            <h3>Custom PC Building</h3>
-            <p>Hover to see details →</p>
-          </div>
-          <div class="service-card-back">
-            <i class="fas fa-microchip"></i>
-            <h3>Custom PC Building</h3>
-            <p>Custom-built PCs for gaming, design, office work. Component selection, assembly, testing, and optimization.</p>
-            <a href="#contact" class="btn-service">Get Service</a>
-          </div>
-        </div>
-      </div>
-      <div class="service-card-3d reveal">
-        <div class="service-card-inner">
-          <div class="service-card-front">
-            <div class="service-icon"><i class="fas fa-hard-drive"></i></div>
-            <h3>OS Installation & Setup</h3>
-            <p>Hover to see details →</p>
-          </div>
-          <div class="service-card-back">
-            <i class="fas fa-download"></i>
-            <h3>OS Installation & Setup</h3>
-            <p>Windows, Linux, macOS installation. Driver config, software setup, system optimization, and data migration.</p>
-            <a href="#contact" class="btn-service">Get Service</a>
-          </div>
-        </div>
-      </div>
-      <div class="service-card-3d reveal">
-        <div class="service-card-inner">
-          <div class="service-card-front">
-            <div class="service-icon"><i class="fas fa-headset"></i></div>
-            <h3>IT Consulting</h3>
-            <p>Hover to see details →</p>
-          </div>
-          <div class="service-card-back">
+          <div class="trust-badge">
             <i class="fas fa-lightbulb"></i>
-            <h3>IT Consulting & Support</h3>
-            <p>Professional IT advice for businesses. Infrastructure planning, upgrades, remote support, and maintenance contracts.</p>
-            <a href="#contact" class="btn-service">Get Service</a>
+            <span>Train travel jugaad</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works">
+    <div class="section-container">
+      <h2 class="section-title">Direct Ticket Waitlisted? How We Find You Confirmed Seats</h2>
+      <p class="section-subtitle">Indian Railways divides train berths across intermediate station quotas. When direct tickets are sold out, empty seats are almost always available across intermediate legs of the exact same train.</p>
+
+      <div class="comparison-grid">
+        <!-- Standard Booking Card -->
+        <div class="comparison-card">
+          <div class="card-header">
+            <div class="card-icon">
+              <i class="fas fa-times-circle"></i>
+            </div>
+            <div>
+              <div class="card-title">Standard Direct Booking</div>
+              <div class="card-status">Waitlisted</div>
+            </div>
+          </div>
+
+          <div class="route-example">
+            <div class="route-label">Real Route Example: Delhi to Ajmer (Train 12015 Ajmer Shatabdi)</div>
+            <div class="route-stations">
+              <span>Delhi (NDLS)</span>
+              <i class="fas fa-arrow-right"></i>
+              <span>Ajmer (AII)</span>
+            </div>
+          </div>
+
+          <div class="ticket-split">
+            <div class="ticket-item">
+              <div class="ticket-route">
+                <i class="fas fa-ticket-alt" style="color: #dc2626;"></i>
+                <span>Direct Ticket</span>
+              </div>
+              <div class="ticket-status" style="background: #fee2e2; color: #dc2626;">WL 45</div>
+            </div>
+          </div>
+
+          <p class="card-description">
+            Direct quota exhausted across standard booking apps. High chance of non-confirmation. E-tickets get auto-cancelled if waitlisted at chart preparation.
+          </p>
+        </div>
+
+        <!-- LastBerth Solution Card -->
+        <div class="comparison-card solution">
+          <div class="card-header">
+            <div class="card-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div>
+              <div class="card-title">LastBerth Solution</div>
+              <div class="card-status">100% Confirmed</div>
+            </div>
+          </div>
+
+          <div class="route-example">
+            <div class="route-label">3-Ticket Quota Split</div>
+            <div class="route-stations">
+              <span>Delhi (NDLS)</span>
+              <i class="fas fa-arrow-right"></i>
+              <span>Ajmer (AII)</span>
+            </div>
+          </div>
+
+          <div class="ticket-split">
+            <div class="ticket-item">
+              <div class="ticket-route">
+                <i class="fas fa-ticket-alt"></i>
+                <span>Delhi (NDLS) → Jaipur (JP)</span>
+              </div>
+              <div class="ticket-status">AVAILABLE 3</div>
+            </div>
+            <div class="ticket-item">
+              <div class="ticket-route">
+                <i class="fas fa-ticket-alt"></i>
+                <span>Jaipur (JP) → Kishangarh (KSG)</span>
+              </div>
+              <div class="ticket-status">AVAILABLE 8</div>
+            </div>
+            <div class="ticket-item">
+              <div class="ticket-route">
+                <i class="fas fa-ticket-alt"></i>
+                <span>Kishangarh (KSG) → Ajmer (AII)</span>
+              </div>
+              <div class="ticket-status">AVAILABLE 14</div>
+            </div>
+          </div>
+
+          <p class="card-description">
+            You stay on board the whole way from Delhi to Ajmer with confirmed seats! Same train, no train switch.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Section -->
+  <section class="blog-section">
+    <div class="section-container">
+      <h2 class="section-title">Train travel guides & IRCTC booking help</h2>
+      <p class="section-subtitle">Practical, original guides written for Indian Railways passengers — booking windows, waitlist types, chart preparation, refunds, and how to find a confirmed seat.</p>
+
+      <div class="blog-grid">
+        <div class="blog-card">
+          <div class="blog-number">1</div>
+          <h3 class="blog-title">IRCTC Maintenance Time & Downtime Today: Hours & Fixes (2026)</h3>
+          <p class="blog-description">IRCTC maintenance time runs daily from 11:45 PM to 12:20 AM IST. Check live server downtime status, Tatkal crash fixes, and debited payment refund rules.</p>
+          <div class="blog-meta">
+            <span><i class="fas fa-clock"></i> 21 min read</span>
+            <span>Updated 2026-11-13</span>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <div class="blog-number">2</div>
+          <h3 class="blog-title">Curr Available in Train (CURR_AVBL): Time, 10% Off & Rules</h3>
+          <p class="blog-description">Curr available (CURR_AVBL) means confirmed berths released ~8h pre-departure with a 10% base fare discount. Check exact opening times, CUR BKG & rules.</p>
+          <div class="blog-meta">
+            <span><i class="fas fa-clock"></i> 16 min read</span>
+            <span>Updated 2026-12-01</span>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <div class="blog-number">3</div>
+          <h3 class="blog-title">RAC vs WL Ticket: Confirmation Chances & Refund Rules 2026</h3>
+          <p class="blog-description">RAC vs waitlist: RAC gives a shared seat you CAN travel on; a WL ticket often can't board. Compare RAC, WL & confirmed statuses and cancellation fees.</p>
+          <div class="blog-meta">
+            <span><i class="fas fa-clock"></i> 11 min read</span>
+            <span>Updated 2026-05-15</span>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <div class="blog-number">4</div>
+          <h3 class="blog-title">IRCTC Chart Preparation Time: 1st & 2nd Chart Rules (2026)</h3>
+          <p class="blog-description">When is IRCTC chart prepared? Check exact 1st chart (~8 hours prior / 21:00 night rule) & 2nd chart (30 mins) timings for Vande Bharat, Shatabdi & Express.</p>
+          <div class="blog-meta">
+            <span><i class="fas fa-clock"></i> 17 min read</span>
+            <span>Updated 2026-11-17</span>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <div class="blog-number">5</div>
+          <h3 class="blog-title">GNWL vs RLWL vs PQWL: Which Waitlist Confirms Fastest?</h3>
+          <p class="blog-description">Compare GNWL, RLWL, PQWL & TQWL confirmation chances on IRCTC. Learn why waitlist pool type matters more than position and how to get confirmed berths.</p>
+          <div class="blog-meta">
+            <span><i class="fas fa-clock"></i> 6 min read</span>
+            <span>Updated 2026-08-24</span>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <div class="blog-number">6</div>
+          <h3 class="blog-title">IRCTC Cancellation & Refund Rules 2026: 4-Hour & TDR</h3>
+          <p class="blog-description">IRCTC cancellation charges 2026: general 48/12/4-hour refund slabs, Vande Bharat Sleeper 72/8 rules, Tatkal, WL auto-refund, and how to file TDR online.</p>
+          <div class="blog-meta">
+            <span><i class="fas fa-clock"></i> 8 min read</span>
+            <span>Updated 2026-12-08</span>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <div class="blog-number">7</div>
+          <h3 class="blog-title">IRCTC Chart Vacancy: How to Check Vacant Berths (2026)</h3>
+          <p class="blog-description">Check IRCTC chart vacancy online after chart preparation. View coach-by-coach vacant berths, CURR_AVBL discounts, and book confirmed seats up to 30 mins before.</p>
+          <div class="blog-meta">
+            <span><i class="fas fa-clock"></i> 17 min read</span>
+            <span>Updated 2026-10-31</span>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <div class="blog-number">8</div>
+          <h3 class="blog-title">IRCTC Vikalp Scheme 2026: Alternate Train Rules & Refund</h3>
+          <p class="blog-description">IRCTC's Vikalp (ATAS) scheme shifts waitlisted passengers to an alternative train with a confirmed berth. How it works, when to opt in, and odds-boosting hacks.</p>
+          <div class="blog-meta">
+            <span><i class="fas fa-clock"></i> 14 min read</span>
+            <span>Updated 2026-08-05</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Skills Section -->
-  <section class="section" id="skills">
-    <div class="section-header reveal">
-      <span class="section-tag">Skills</span>
-      <h2 class="section-title">My Expertise</h2>
-      <p class="section-subtitle">Technical skills and tools I work with daily</p>
-    </div>
-    <div class="skills-container">
-      <div class="skills-left reveal">
-        <h3>Technical Skills</h3>
-        <div class="skill-item">
-          <div class="skill-header"><span class="skill-name">Computer Hardware Repair</span><span class="skill-percent">95%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-header"><span class="skill-name">Networking & LAN/WAN</span><span class="skill-percent">90%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-header"><span class="skill-name">CCTV & Surveillance</span><span class="skill-percent">92%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-header"><span class="skill-name">OS Installation & Config</span><span class="skill-percent">97%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="97"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-header"><span class="skill-name">Data Recovery</span><span class="skill-percent">85%</span></div>
-          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
-        </div>
-      </div>
-      <div class="skills-right reveal">
-        <h3>Tools & Technologies</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Windows 10/11</span>
-          <span class="skill-tag">Linux (Ubuntu)</span>
-          <span class="skill-tag">macOS</span>
-          <span class="skill-tag">Cisco Networking</span>
-          <span class="skill-tag">MikroTik</span>
-          <span class="skill-tag">TP-Link</span>
-          <span class="skill-tag">Hikvision CCTV</span>
-          <span class="skill-tag">Dahua</span>
-          <span class="skill-tag">SSD/HDD</span>
-          <span class="skill-tag">Data Recovery</span>
-          <span class="skill-tag">Antivirus</span>
-          <span class="skill-tag">Remote Desktop</span>
-          <span class="skill-tag">TeamViewer</span>
-          <span class="skill-tag">AnyDesk</span>
-          <span class="skill-tag">Cloud Backup</span>
-          <span class="skill-tag">Fiber Optic</span>
-          <span class="skill-tag">Cat6 Cabling</span>
-          <span class="skill-tag">UPS Systems</span>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="faq-container">
+      <h2 class="section-title">Current availability, Tatkal & waiting-list tickets explained</h2>
+      <p class="section-subtitle">Quick, practical answers to the questions travellers ask most about IRCTC booking timings and confirming a waiting-list ticket.</p>
 
-  <!-- Portfolio Section -->
-  <section class="section" id="portfolio">
-    <div class="section-header reveal">
-      <span class="section-tag">Portfolio</span>
-      <h2 class="section-title">Recent Projects</h2>
-      <p class="section-subtitle">Some of my recent work and successful projects</p>
-    </div>
-    <div class="portfolio-grid">
-      <div class="portfolio-card reveal">
-        <div class="portfolio-image"><i class="fas fa-home"></i></div>
-        <div class="portfolio-info">
-          <h3>Smart Home Network & CCTV</h3>
-          <p>Complete home networking with 8-camera CCTV system, WiFi mesh setup, and remote monitoring for a 3BHK villa.</p>
-          <div class="portfolio-tags">
-            <span class="portfolio-tag">Networking</span>
-            <span class="portfolio-tag">CCTV</span>
-            <span class="portfolio-tag">Smart Home</span>
-          </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>When does current availability open in IRCTC?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          Current availability opens once the reservation chart is prepared, which is usually about eight hours before the train leaves its originating station (or at 9:00 PM IST the previous evening for trains departing before 14:00). A second chart is prepared closer to departure (often thirty minutes to a couple of hours before). During this window, berths that were never booked or were cancelled at the last minute are released at the normal fare.
         </div>
       </div>
-      <div class="portfolio-card reveal">
-        <div class="portfolio-image"><i class="fas fa-building"></i></div>
-        <div class="portfolio-info">
-          <h3>Office IT Infrastructure</h3>
-          <p>End-to-end IT setup for a 50-person office including network design, 15 workstations, server config, and printer network.</p>
-          <div class="portfolio-tags">
-            <span class="portfolio-tag">Office Setup</span>
-            <span class="portfolio-tag">Server</span>
-            <span class="portfolio-tag">Networking</span>
-          </div>
-        </div>
-      </div>
-      <div class="portfolio-card reveal">
-        <div class="portfolio-image"><i class="fas fa-gamepad"></i></div>
-        <div class="portfolio-info">
-          <h3>Custom Gaming Workstation</h3>
-          <p>High-end custom PC with RTX 4080, liquid cooling, RGB setup, and overclocking for graphic design and gaming.</p>
-          <div class="portfolio-tags">
-            <span class="portfolio-tag">Custom PC</span>
-            <span class="portfolio-tag">Gaming</span>
-            <span class="portfolio-tag">Design</span>
-          </div>
-        </div>
-      </div>
-      <div class="portfolio-card reveal">
-        <div class="portfolio-image"><i class="fas fa-store"></i></div>
-        <div class="portfolio-info">
-          <h3>Retail Store Security</h3>
-          <p>16-channel CCTV with night vision, motion detection, cloud backup, and mobile app for retail chain.</p>
-          <div class="portfolio-tags">
-            <span class="portfolio-tag">Security</span>
-            <span class="portfolio-tag">CCTV</span>
-            <span class="portfolio-tag">Cloud</span>
-          </div>
-        </div>
-      </div>
-      <div class="portfolio-card reveal">
-        <div class="portfolio-image"><i class="fas fa-server"></i></div>
-        <div class="portfolio-info">
-          <h3>Server Room Setup</h3>
-          <p>Complete server room with rack mounting, UPS backup, cooling system, cable management, and redundant paths.</p>
-          <div class="portfolio-tags">
-            <span class="portfolio-tag">Server</span>
-            <span class="portfolio-tag">Infrastructure</span>
-            <span class="portfolio-tag">UPS</span>
-          </div>
-        </div>
-      </div>
-      <div class="portfolio-card reveal">
-        <div class="portfolio-image"><i class="fas fa-hospital"></i></div>
-        <div class="portfolio-info">
-          <h3>Clinic IT Modernization</h3>
-          <p>Full IT upgrade for medical clinic with POS systems, patient management network, backup, and staff training.</p>
-          <div class="portfolio-tags">
-            <span class="portfolio-tag">Healthcare</span>
-            <span class="portfolio-tag">POS</span>
-            <span class="portfolio-tag">Upgrade</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Testimonials Section -->
-  <section class="section" id="testimonials">
-    <div class="section-header reveal">
-      <span class="section-tag">Testimonials</span>
-      <h2 class="section-title">Client Reviews</h2>
-      <p class="section-subtitle">What my clients say about my services</p>
-    </div>
-    <div class="testimonials-grid">
-      <div class="testimonial-card reveal">
-        <div class="testimonial-stars">
-          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What does current availability (current booking) mean?</span>
+          <i class="fas fa-chevron-down"></i>
         </div>
-        <div class="testimonial-quote">"</div>
-        <p class="testimonial-text">Dhiraj bhai ne amara office ma complete network setup karyu. Ekdam professional kaam karyu, time par deliver karyu!</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">RP</div>
-          <div>
-            <div class="testimonial-name">Rajesh Patel</div>
-            <div class="testimonial-role">Business Owner, Ahmedabad</div>
-          </div>
+        <div class="faq-answer">
+          Current booking is last-minute booking of seats that are still empty after the chart is prepared. Unlike a waiting-list ticket, a current-availability ticket is confirmed straight away with a coach and berth, at the regular fare. It is often the quickest way to get a confirmed seat close to departure.
         </div>
       </div>
-      <div class="testimonial-card reveal">
-        <div class="testimonial-stars">
-          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-        </div>
-        <div class="testimonial-quote">"</div>
-        <p class="testimonial-text">My laptop was completely dead, but Dhiraj recovered all my important data and fixed it perfectly. Exceptional hardware knowledge!</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">MS</div>
-          <div>
-            <div class="testimonial-name">Meena Shah</div>
-            <div class="testimonial-role">CA Professional</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="testimonial-stars">
-          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-        </div>
-        <div class="testimonial-quote">"</div>
-        <p class="testimonial-text">CCTV installation was done very neatly at our shop. Quality of work is top-notch and pricing was very reasonable. Great service!</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">KD</div>
-          <div>
-            <div class="testimonial-name">Kishan Desai</div>
-            <div class="testimonial-role">Shop Owner, CG Road</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Contact Section -->
-  <section class="section" id="contact">
-    <div class="section-header reveal">
-      <span class="section-tag">Contact</span>
-      <h2 class="section-title">Let's Work Together</h2>
-      <p class="section-subtitle">Have a project in mind? Get in touch!</p>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-info reveal">
-        <h3>Get in Touch</h3>
-        <p>Feel free to reach out for any IT-related queries, project discussions, or service inquiries.</p>
-        <div class="contact-details">
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
-            <div class="contact-item-text">
-              <span>Phone</span>
-              <a href="tel:+918511272626" style="color: var(--text-primary); text-decoration: none;">+91 85112 72626</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
-            <div class="contact-item-text">
-              <span>Email</span>
-              <a href="mailto:barotdhiraj.bd@gmail.com" style="color: var(--text-primary); text-decoration: none;">barotdhiraj.bd@gmail.com</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
-            <div class="contact-item-text">
-              <span>Location</span>
-              Ahmedabad, Gujarat, India
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
-            <div class="contact-item-text">
-              <span>Working Hours</span>
-              Mon - Sat: 9:00 AM - 8:00 PM
-            </div>
-          </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>How many tickets can be booked on IRCTC in a month?</span>
+          <i class="fas fa-chevron-down"></i>
         </div>
-        <div class="social-links">
-          <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
-          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
-          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        <div class="faq-answer">
+          A personal IRCTC account can book up to 12 tickets per month by default. If the account is Aadhaar-linked and at least one passenger in the booking is Aadhaar-verified, the limit goes up to 24 tickets per month. These limits are per user account and reset each calendar month.
         </div>
       </div>
-      <div class="contact-form reveal">
-        <form id="contactForm">
-          <div class="form-group">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
-          </div>
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="Enter your email" required>
-          </div>
-          <div class="form-group">
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" name="phone" placeholder="Your phone number">
-          </div>
-          <div class="form-group">
-            <label for="message">Your Message</label>
-            <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
-          </div>
-          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
-            <i class="fas fa-paper-plane"></i> Send Message
-          </button>
-        </form>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Is the IRCTC app or website faster for Tatkal?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          Both the IRCTC Rail Connect app and the website talk to the same servers, so raw speed depends mostly on your internet connection and how quickly you fill in passenger details. A laptop on a stable broadband connection with a saved passenger master list and a ready payment method is very reliable. The real time saver is preparation: pre-save passengers, log in before the window, and have payment ready. AC Tatkal opens at 10 AM and sleeper at 11 AM, one day before the train starts from its origin.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What are the IRCTC boarding point change rules?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          You can change your boarding station once, online, before the reservation chart is prepared (typically a few hours before the train departs its origin). It is free of cost, but once changed you cannot board from the original station, and no fare difference is refunded. Do it from the Booked Ticket History / My Bookings section well before chart preparation.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What do WL and RAC mean in railway tickets?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          WL (Waiting List) means your ticket is in the queue and has no berth yet; if it is an e-ticket and still WL at chart preparation, it is cancelled and refunded automatically. RAC (Reservation Against Cancellation) lets you board and share a side-lower berth, and moves up to a full berth as confirmed passengers cancel. CNF means your seat or berth is confirmed.
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-logo">DHIRAJ BAROT</div>
-      <p class="footer-text">© 2026 Dhiraj Barot. All rights reserved. | IT Solutions & Services | Ahmedabad, Gujarat</p>
+  <footer>
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <i class="fas fa-train"></i>
+            LastBerth
+          </div>
+          <p class="footer-description">
+            Find confirmed train tickets in waitlisted trains. Smart seat finder for Indian Railways passengers.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Search Routes</a></li>
+            <li><a href="#">PNR Status</a></li>
+            <li><a href="#">Chart Times</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Resources</h4>
+          <ul class="footer-links">
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Railway Glossary</a></li>
+            <li><a href="#">Train Routes</a></li>
+            <li><a href="#">About Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 LastBerth. All rights reserved. | Smart Seat Finder for Indian Railways</p>
+      </div>
     </div>
   </footer>
 
-  <!-- JavaScript -->
   <script>
-    // ===== THREE.JS 3D BACKGROUND =====
-    (function() {
-      const canvas = document.getElementById('three-canvas');
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-      // Particles
-      const particlesGeometry = new THREE.BufferGeometry();
-      const particlesCount = 2000;
-      const posArray = new Float32Array(particlesCount * 3);
-      const colorsArray = new Float32Array(particlesCount * 3);
-
-      for(let i = 0; i < particlesCount * 3; i += 3) {
-        posArray[i] = (Math.random() - 0.5) * 15;
-        posArray[i+1] = (Math.random() - 0.5) * 15;
-        posArray[i+2] = (Math.random() - 0.5) * 15;
-        // Cyan to purple gradient
-        const t = Math.random();
-        colorsArray[i] = t * 0.48;       // R
-        colorsArray[i+1] = 1 - t * 0.8;  // G
-        colorsArray[i+2] = 0.83 + t * 0.14; // B
-      }
-
-      particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-      particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
-
-      const particlesMaterial = new THREE.PointsMaterial({
-        size: 0.02,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.8,
-        blending: THREE.AdditiveBlending
+    // Tab switching
+    document.querySelectorAll('.search-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
       });
+    });
 
-      const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-      scene.add(particlesMesh);
-
-      // Wireframe shapes
-      const shapes = [];
-      const geometries = [
-        new THREE.IcosahedronGeometry(0.8, 1),
-        new THREE.OctahedronGeometry(0.6, 0),
-        new THREE.TorusGeometry(0.5, 0.15, 8, 20),
-        new THREE.TetrahedronGeometry(0.5, 0),
-        new THREE.TorusKnotGeometry(0.4, 0.1, 50, 8)
-      ];
-
-      for(let i = 0; i < 5; i++) {
-        const material = new THREE.MeshBasicMaterial({
-          color: i % 2 === 0 ? 0x00ffd5 : 0x7b2ff7,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.12
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', function() {
+        const faqItem = this.parentElement;
+        const isActive = faqItem.classList.contains('active');
+        
+        // Close all FAQ items
+        document.querySelectorAll('.faq-item').forEach(item => {
+          item.classList.remove('active');
         });
-        const mesh = new THREE.Mesh(geometries[i], material);
-        mesh.position.set(
-          (Math.random() - 0.5) * 8,
-          (Math.random() - 0.5) * 8,
-          (Math.random() - 0.5) * 5 - 3
-        );
-        mesh.userData = {
-          rotSpeed: { x: Math.random() * 0.005 + 0.002, y: Math.random() * 0.005 + 0.002 },
-          floatSpeed: Math.random() * 0.003 + 0.001,
-          floatOffset: Math.random() * Math.PI * 2
-        };
-        shapes.push(mesh);
-        scene.add(mesh);
-      }
-
-      camera.position.z = 5;
-
-      let mouseX = 0, mouseY = 0;
-      document.addEventListener('mousemove', (e) => {
-        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-      });
-
-      function animate() {
-        requestAnimationFrame(animate);
-        const time = Date.now() * 0.001;
-
-        particlesMesh.rotation.y += 0.0005;
-        particlesMesh.rotation.x += 0.0002;
-
-        // Mouse interaction
-        particlesMesh.rotation.y += mouseX * 0.0003;
-        particlesMesh.rotation.x += mouseY * 0.0003;
-
-        shapes.forEach((shape) => {
-          shape.rotation.x += shape.userData.rotSpeed.x;
-          shape.rotation.y += shape.userData.rotSpeed.y;
-          shape.position.y += Math.sin(time + shape.userData.floatOffset) * shape.userData.floatSpeed;
-        });
-
-        camera.position.x += (mouseX * 0.3 - camera.position.x) * 0.02;
-        camera.position.y += (-mouseY * 0.3 - camera.position.y) * 0.02;
-        camera.lookAt(scene.position);
-
-        renderer.render(scene, camera);
-      }
-      animate();
-
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
-    })();
-
-    // ===== CUSTOM CURSOR =====
-    const cursorDot = document.getElementById('cursorDot');
-    const cursorRing = document.getElementById('cursorRing');
-
-    document.addEventListener('mousemove', (e) => {
-      cursorDot.style.left = e.clientX - 4 + 'px';
-      cursorDot.style.top = e.clientY - 4 + 'px';
-      cursorRing.style.left = e.clientX - 17.5 + 'px';
-      cursorRing.style.top = e.clientY - 17.5 + 'px';
-    });
-
-    document.querySelectorAll('a, button, .service-card-3d, .skill-tag').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        cursorRing.style.transform = 'scale(1.5)';
-        cursorRing.style.borderColor = 'rgba(0, 255, 213, 0.8)';
-      });
-      el.addEventListener('mouseleave', () => {
-        cursorRing.style.transform = 'scale(1)';
-        cursorRing.style.borderColor = 'rgba(0, 255, 213, 0.4)';
-      });
-    });
-
-    // ===== NAVBAR SCROLL =====
-    window.addEventListener('scroll', () => {
-      const navbar = document.getElementById('navbar');
-      navbar.classList.toggle('scrolled', window.scrollY > 50);
-    });
-
-    // ===== MOBILE MENU =====
-    function toggleMenu() {
-      document.getElementById('navLinks').classList.toggle('active');
-    }
-
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('navLinks').classList.remove('active');
-      });
-    });
-
-    // ===== SCROLL REVEAL =====
-    function revealOnScroll() {
-      document.querySelectorAll('.reveal').forEach(el => {
-        const top = el.getBoundingClientRect().top;
-        if (top < window.innerHeight - 100) {
-          el.classList.add('active');
+        
+        // Open clicked item if it wasn't active
+        if (!isActive) {
+          faqItem.classList.add('active');
         }
       });
-    }
-    window.addEventListener('scroll', revealOnScroll);
-    revealOnScroll();
-
-    // ===== COUNTER ANIMATION =====
-    document.querySelectorAll('.stat-number').forEach(counter => {
-      const target = parseInt(counter.getAttribute('data-target'));
-      const observer = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) {
-          let current = 0;
-          const increment = target / 120;
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-              counter.textContent = target + '+';
-              clearInterval(timer);
-            } else {
-              counter.textContent = Math.ceil(current) + '+';
-            }
-          }, 16);
-          observer.unobserve(counter);
-        }
-      }, { threshold: 0.5 });
-      observer.observe(counter);
     });
 
-    // ===== SKILL BAR ANIMATION =====
-    document.querySelectorAll('.skill-fill').forEach(fill => {
-      const observer = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) {
-          fill.style.width = fill.getAttribute('data-width') + '%';
-          observer.unobserve(fill);
-        }
-      }, { threshold: 0.5 });
-      observer.observe(fill);
-    });
-
-    // ===== ABOUT CARD 3D TILT =====
-    const aboutCard = document.querySelector('.about-card-3d');
-    if (aboutCard) {
-      aboutCard.parentElement.addEventListener('mousemove', (e) => {
-        const rect = aboutCard.parentElement.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        aboutCard.style.transform = `rotateY(${x * 20}deg) rotateX(${-y * 20}deg)`;
-      });
-      aboutCard.parentElement.addEventListener('mouseleave', () => {
-        aboutCard.style.transform = 'rotateY(-5deg) rotateX(5deg)';
-      });
-    }
-
-    // ===== FORM HANDLING =====
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
+    // Form submission
+    document.querySelector('.search-form').addEventListener('submit', function(e) {
       e.preventDefault();
-      const name = document.getElementById('name').value;
-      const email = document.getElementById('email').value;
-      const phone = document.getElementById('phone').value;
-      const message = document.getElementById('message').value;
-      const whatsappMsg = `Hello Dhiraj Bhai!%0A%0AName: ${name}%0AEmail: ${email}%0APhone: ${phone}%0AMessage: ${message}`;
-      const btn = this.querySelector('button');
-      btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
-      btn.style.background = 'linear-gradient(135deg, #00ff88, #00c4a7)';
-      setTimeout(() => {
-        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
-        btn.style.background = '';
-        this.reset();
-        window.open(`https://wa.me/918511272626?text=${whatsappMsg}`, '_blank');
-      }, 1500);
+      alert('Search functionality would connect to IRCTC API in production. This is a demo clone.');
     });
-
-    // ===== TYPING EFFECT =====
-    const roles = ['IT Solutions Specialist', 'Computer Repair Expert', 'Network Engineer', 'CCTV Installer'];
-    let roleIndex = 0, charIndex = 0, isDeleting = false;
-    const heroSubtitle = document.querySelector('.hero-subtitle');
-
-    function typeRole() {
-      const current = roles[roleIndex];
-      heroSubtitle.textContent = isDeleting ? current.substring(0, charIndex--) : current.substring(0, charIndex++);
-      let speed = isDeleting ? 50 : 100;
-      if (!isDeleting && charIndex === current.length) { speed = 2000; isDeleting = true; }
-      else if (isDeleting && charIndex === 0) { isDeleting = false; roleIndex = (roleIndex + 1) % roles.length; speed = 500; }
-      setTimeout(typeRole, speed);
-    }
-    setTimeout(typeRole, 2000);
   </script>
 </body>
 </html>
