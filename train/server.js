@@ -6,6 +6,12 @@ const railkit = require('railkit');
 const { IrctcApi } = require('irctc-api');
 const chartClient = process.env.IRCTC_API_KEY ? new IrctcApi({apiKey:process.env.IRCTC_API_KEY,baseUrl:'https://api.irctc.dev',timeout:15000}) : null;
 const { findSplits } = require('./split');
+const { createRequestCache } = require('./request-cache');
+const cache = createRequestCache();
+const cachedRail = {
+  getTrainInfo: train => cache.get(JSON.stringify(['schedule',train]), () => railkit.getTrainInfo(train)),
+  getAvailability: (...args) => cache.get(JSON.stringify(['availability',...args]), () => railkit.getAvailability(...args)),
+};
 const key = process.env.RAILKIT_API_KEY;
 if (key) railkit.configure(key);
 const requests = new Map();
@@ -44,17 +50,18 @@ const server = http.createServer(async (req, res) => {
       result = await chartClient.trains.getChartVacant(body.train,{boardingStation:body.boarding.toUpperCase(),date:body.date,class:body.class});
     } else if (req.url === '/api/route') {
       if (!station(body.from) || !station(body.to) || body.from.toUpperCase() === body.to.toUpperCase()) return json(res,400,{error:'Enter two different station codes (2–6 letters).'});
-      result = await railkit.searchTrainBetweenStations(body.from.toUpperCase(),body.to.toUpperCase());
+      const from=body.from.toUpperCase(), to=body.to.toUpperCase();
+      result = await cache.get(JSON.stringify(['route',from,to]), () => railkit.searchTrainBetweenStations(from,to));
     } else if (req.url === '/api/pnr') {
       if (typeof body.pnr !== 'string' || !/^\d{10}$/.test(body.pnr)) return json(res,400,{error:'Enter a valid 10-digit PNR.'});
       result = await railkit.checkPNRStatus(body.pnr);
     } else {
       if (typeof body.train !== 'string' || !/^\d{5}$/.test(body.train) || !station(body.from) || !station(body.to) || body.from.toUpperCase() === body.to.toUpperCase() || !validDate(body.date) || !['SL','3A','2A','1A','CC','2S','3E','EC'].includes(body.class)) return json(res,400,{error:'Check the train number, station codes, date and class.'});
       if (req.url === '/api/split') {
-        const split = await findSplits(railkit,{train:body.train,from:body.from.toUpperCase(),to:body.to.toUpperCase(),date:body.date,class:body.class});
+        const split = await findSplits(cachedRail,{train:body.train,from:body.from.toUpperCase(),to:body.to.toUpperCase(),date:body.date,class:body.class});
         return json(res,200,{data:split});
       }
-      result = await railkit.getAvailability(body.train,body.from.toUpperCase(),body.to.toUpperCase(),body.date.split('-').reverse().join('-'),body.class,'GN');
+      result = await cachedRail.getAvailability(body.train,body.from.toUpperCase(),body.to.toUpperCase(),body.date.split('-').reverse().join('-'),body.class,'GN');
     }
     if (!result || result.success === false) return json(res,502,{error:'The railway data provider could not complete this request. Please try again later.'});
     return json(res,200,{data:result.data ?? result});

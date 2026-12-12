@@ -13,3 +13,7 @@ Run `npm test` for local smoke tests. Live responses require a valid key and wer
 ## Chart vacancy
 
 The optional chart vacancy tab uses the independent irctc.dev service. Set `IRCTC_API_KEY` as a separate private environment variable on the host; the RailKit key cannot be used for it. This provider reports post-chart vacancy and chart status, not a guaranteed future chart-preparation time. Check the provider's current terms, credits and access before using it. Live responses have not been verified.
+
+## Request cache
+
+Route, train schedule and seat availability results are cached in server memory for up to 60 seconds, and identical concurrent requests share one upstream call. Cache entries are bounded and never stored on disk. PNR and chart vacancy are not cached. This is per-process, and does not replace shared rate limiting, privacy controls or official verification. Failed responses are not cached.

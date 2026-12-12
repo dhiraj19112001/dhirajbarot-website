@@ -36,7 +36,7 @@ function renderRoute(data, request) {
 function renderAvailability(data, request) {
   if (!data || typeof data!=='object' || !Array.isArray(data.availability)) return unknown();
   const train=data.train||{}, fare=data.fare||{};
-  heading('Seat availability','General quota · Live data may change. Verify on IRCTC before booking.');
+  heading('Seat availability','General quota · Results may be cached for up to 60 seconds and can change. Verify on IRCTC before booking.');
   const card=append(results,'article','result-card');
   append(card,'div','result-name',`${val(train.trainName,'Train')} · ${val(train.trainNo,request.train)}`);
   journey(card,`${val(train.fromStationName,request.from)} (${val(train.from,request.from)})`,`${val(train.toStationName,request.to)} (${val(train.to,request.to)})`);
@@ -53,7 +53,7 @@ function renderAvailability(data, request) {
 }
 function renderSplit(data) {
   if (!data || !Array.isArray(data.results) || !Array.isArray(data.options)) return unknown();
-  heading('Split-seat search','Up to three intermediate stations checked for two or three separate tickets on the same train.');
+  heading('Split-seat search','Up to three intermediate stations checked for two or three tickets on the same train. Results may be cached for up to 60 seconds.');
   if(!data.results.length) append(results,'div','result-note','No available two- or three-leg option was found among the checked stations. Other options may still exist.');
   data.results.forEach(option=>{
     const card=append(results,'article','result-card'); append(card,'div','result-name',`Via ${val(option.via)}`);
