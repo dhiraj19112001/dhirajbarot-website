@@ -17,3 +17,19 @@ test('reports incomplete provider errors without fabricating seats',async()=>{
  const api={getTrainInfo:async()=>({success:true,data:{route:[{stnCode:'AAA',day:'1'},{stnCode:'BBB',day:'1'},{stnCode:'CCC',day:'1'}]}}),getAvailability:async()=>{throw Error('offline')}};
  const r=await findSplits(api,{train:'12345',from:'AAA',to:'CCC',date:'2026-09-01',class:'3A'});assert.equal(r.incomplete,true);assert.equal(r.results.length,0);
 });
+test('finds a three-leg route even when direct two-leg options are unavailable',async()=>{
+ const route=['AAA','BBB','CCC','DDD'].map((stnCode,i)=>({stnCode,day:i<2?'1':'2'}));
+ const allowed=new Set(['AAA:BBB','BBB:CCC','CCC:DDD']);
+ const calls=[];
+ const api={getTrainInfo:async()=>({success:true,data:{route}}),getAvailability:async (_train,from,to,date)=>{
+  calls.push([from,to,date]);return {success:true,data:{availability:[{date,availabilityText:allowed.has(`${from}:${to}`)?'AVAILABLE 2':'WL 3'}]}};
+ }};
+ const r=await findSplits(api,{train:'12345',from:'AAA',to:'DDD',date:'2026-09-01',class:'3A'});
+ assert.equal(r.results.length,1);assert.equal(r.results[0].legs.length,3);
+ assert.equal(r.results[0].legs[2].date,'2026-09-02');
+ assert.equal(r.incomplete,false);assert.equal(r.requestsUsed,calls.length+1);
+});
+test('marks missing selected-date data incomplete',async()=>{
+ const api={getTrainInfo:async()=>({success:true,data:{route:[{stnCode:'AAA',day:'1'},{stnCode:'BBB',day:'1'},{stnCode:'CCC',day:'1'}]}}),getAvailability:async()=>({success:true,data:{availability:[{date:'02-09-2026',availabilityText:'AVAILABLE 4'}]}})};
+ const r=await findSplits(api,{train:'12345',from:'AAA',to:'CCC',date:'2026-09-01',class:'3A'});assert.equal(r.incomplete,true);assert.equal(r.results.length,0);
+});

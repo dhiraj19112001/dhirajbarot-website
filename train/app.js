@@ -53,15 +53,15 @@ function renderAvailability(data, request) {
 }
 function renderSplit(data) {
   if (!data || !Array.isArray(data.results) || !Array.isArray(data.options)) return unknown();
-  heading('Split-seat search','Up to three intermediate stations checked for two separate tickets on the same train.');
-  if(!data.results.length) append(results,'div','result-note','No available two-leg option was found among the checked stations. Other options may still exist.');
+  heading('Split-seat search','Up to three intermediate stations checked for two or three separate tickets on the same train.');
+  if(!data.results.length) append(results,'div','result-note','No available two- or three-leg option was found among the checked stations. Other options may still exist.');
   data.results.forEach(option=>{
     const card=append(results,'article','result-card'); append(card,'div','result-name',`Via ${val(option.via)}`);
     (option.legs||[]).forEach((leg,i)=>{const line=append(card,'div','result-top'); const info=append(line,'div'); append(info,'div','result-meta',`TICKET ${i+1} · ${val(leg.date)}`); append(info,'strong','',`${val(leg.from)} → ${val(leg.to)}`); badge(line,leg.status);});
-    append(card,'p','result-meta','Each leg needs a separate valid ticket; your coach or berth may change.');
+    append(card,'p','result-meta','Each leg needs a separate valid ticket; your coach or berth may change. Book only after confirming every leg.');
   });
   if(data.incomplete) append(results,'div','result-note','Some provider checks failed; results are incomplete.');
-  append(results,'p','result-subtitle',`Stations checked: ${data.options.map(x=>x.code).join(', ')||'None available in the supported route data'}. Availability is not guaranteed; verify and book each leg with IRCTC.`);
+  append(results,'p','result-subtitle',`Stations considered: ${data.options.map(x=>x.code).join(', ')||'None available in the supported route data'}. Up to 10 provider requests per search; results are not exhaustive. Verify and book each leg with IRCTC.`);
 }
 function renderVacancy(data) {
   const v=data?.data && typeof data.data==='object' ? data.data : data;
