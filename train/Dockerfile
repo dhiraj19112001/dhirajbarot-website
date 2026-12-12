@@ -2,7 +2,7 @@ FROM node:22-alpine
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
-COPY index.html app.js server.js split.js ./
+COPY index.html app.js server.js split.js request-cache.js ./
 USER node
 ENV NODE_ENV=production
 EXPOSE 3000
