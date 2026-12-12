@@ -3,6 +3,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const railkit = require('railkit');
+const { findSplits } = require('./split');
 const key = process.env.RAILKIT_API_KEY;
 if (key) railkit.configure(key);
 const requests = new Map();
@@ -17,7 +18,7 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && (req.url === '/' || req.url === '/index.html')) {
     res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff'}); return fs.createReadStream(path.join(__dirname,'index.html')).pipe(res);
   }
-  if (req.method !== 'POST' || !['/api/route','/api/pnr','/api/availability'].includes(req.url)) return json(res,404,{error:'Not found.'});
+  if (req.method !== 'POST' || !['/api/route','/api/pnr','/api/availability','/api/split'].includes(req.url)) return json(res,404,{error:'Not found.'});
   // Same-origin requests only; avoid exposing a quota-limited key to third-party sites.
   if (req.headers.origin && req.headers.origin !== `https://${req.headers.host}` && req.headers.origin !== `http://${req.headers.host}`) return json(res,403,{error:'Cross-origin requests are not allowed.'});
   const ip = req.socket.remoteAddress || 'unknown', now = Date.now();
@@ -40,6 +41,10 @@ const server = http.createServer(async (req, res) => {
       result = await railkit.checkPNRStatus(body.pnr);
     } else {
       if (typeof body.train !== 'string' || !/^\d{5}$/.test(body.train) || !station(body.from) || !station(body.to) || body.from.toUpperCase() === body.to.toUpperCase() || !validDate(body.date) || !['SL','3A','2A','1A','CC','2S','3E','EC'].includes(body.class)) return json(res,400,{error:'Check the train number, station codes, date and class.'});
+      if (req.url === '/api/split') {
+        const split = await findSplits(railkit,{train:body.train,from:body.from.toUpperCase(),to:body.to.toUpperCase(),date:body.date,class:body.class});
+        return json(res,200,{data:split});
+      }
       result = await railkit.getAvailability(body.train,body.from.toUpperCase(),body.to.toUpperCase(),body.date.split('-').reverse().join('-'),body.class,'GN');
     }
     if (!result || result.success === false) return json(res,502,{error:'The railway data provider could not complete this request. Please try again later.'});

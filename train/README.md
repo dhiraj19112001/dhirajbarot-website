@@ -1,6 +1,6 @@
 # Berthway
 
-Standalone train-planning prototype. The Node server serves the website and proxies route search, PNR and seat availability to the unofficial RailKit SDK. It does not book tickets, calculate chart times, or automatically find split-ticket routes. Verify all results with official Indian Railways/IRCTC. The provider's free tier is limited; one operation consumes provider quota. PNR results may contain sensitive information, so do not share them.
+Standalone train-planning prototype. The Node server serves the website and proxies route search, PNR and seat availability to the unofficial RailKit SDK. It includes an experimental two-leg split search for a specified train (at most three intermediate stations). It does not book tickets, calculate chart times, or exhaustively find all split-ticket routes. Verify all results with official Indian Railways/IRCTC. The provider's free tier is limited; split searches may use up to seven provider requests each and can quickly exhaust a free quota. PNR results may contain sensitive information, so do not share them.
 
 ## Run
 
